@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الو ذغال | سفارش آنلاین</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <link rel="icon" href="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/8f6dcedf3dc3dbaa82c0df548bd962c9.jpg">
+
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+        :root { --fire: #ff4d00; --gold: #e2b04a; --bg: #050505; --royal: #ffd700; --tg: #0088cc; --sms: #ff5722; --green-wallet: #2ecc71; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+
+        body {
+            background: var(--bg); color: #fff; min-height: 100vh; padding: 15px;
+            background-image: radial-gradient(circle at 50% 0%, #3a1100 0%, #050505 80%);
+            display: flex; flex-direction: column; align-items: center; padding-bottom: 50px;
+        }
+
+        /* استایل نوار تبلیغات متحرک */
+        .sliding-banner {
+            width: 100%; max-width: 420px;
+            background: linear-gradient(90deg, #8b0000, #b22222, #8b0000);
+            color: #ffd700; text-align: center;
+            padding: 8px 0; margin: 10px 0 15px 0;
+            border-radius: 10px; border: 1px solid var(--gold);
+            overflow: hidden; position: relative;
+            font-weight: bold; font-size: 14px;
+        }
+        
+        .banner-track {
+            display: flex;
+            animation: slideBanner 30s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .banner-item {
+            padding: 0 20px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .banner-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .banner-item::after {
+            content: "📞";
+            margin-right: 5px;
+        }
+        
+        @keyframes slideBanner {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* استایل استوری‌ها */
+        .stories-container {
+            width: 100%; max-width: 420px;
+            display: flex; gap: 8px; overflow-x: auto;
+            padding: 10px 0 15px 0; margin-bottom: 15px;
+            scrollbar-width: none;
+        }
+        .stories-container::-webkit-scrollbar { display: none; }
+        
+        .story-item {
+            flex: 0 0 auto; width: 70px; height: 70px;
+            border-radius: 50%; overflow: hidden;
+            position: relative; cursor: pointer;
+            border: 2px solid var(--gold);
+            background: linear-gradient(45deg, #8b4513, #a0522d); /* رنگ پس‌زمینه برای عکس‌های شکست خورده */
+        }
+        .story-item.ad-placeholder {
+            border: 2px dashed var(--gold);
+            display: flex; align-items: center;
+            justify-content: center; background: rgba(0,0,0,0.3);
+        }
+        .story-item.ad-placeholder span {
+            font-size: 11px; color: var(--gold);
+            text-align: center; padding: 5px;
+            font-weight: bold;
+        }
+        .story-image {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .story-title {
+            position: absolute; bottom: 0;
+            width: 100%; background: rgba(0,0,0,0.7);
+            color: white; font-size: 9px;
+            text-align: center; padding: 2px 0;
+        }
+
+        /* مودال تبلیغات */
+        .ad-modal {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.95);
+            z-index: 3000; justify-content: center; align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .ad-modal-content {
+            background: var(--bg); width: 90%; max-width: 350px;
+            border-radius: 20px; padding: 25px; text-align: center;
+            border: 2px solid var(--gold); position: relative;
+            animation: slideUp 0.3s;
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .ad-modal-close {
+            position: absolute; top: 10px; left: 15px;
+            background: none; border: none; color: white;
+            font-size: 28px; cursor: pointer; width: 40px;
+            height: 40px; display: flex; align-items: center;
+            justify-content: center; border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .ad-modal-close:hover { background: rgba(255,255,255,0.1); }
+        
+        .ad-image {
+            width: 100%; max-height: 200px;
+            object-fit: cover; border-radius: 15px;
+            margin: 15px 0; border: 2px solid var(--gold);
+        }
+        
+        .ad-title {
+            color: var(--gold); font-size: 18px;
+            margin: 10px 0; font-weight: bold;
+        }
+        
+        .ad-text {
+            color: #fff; font-size: 14px;
+            line-height: 1.6; margin: 15px 0;
+            text-align: justify;
+        }
+        
+        .ad-phone {
+            background: rgba(255,215,0,0.1);
+            padding: 10px; border-radius: 10px;
+            margin: 15px 0; font-size: 16px;
+            color: var(--gold); direction: ltr;
+        }
+        
+        .btn-call {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white; border: none; padding: 12px 25px;
+            border-radius: 10px; font-weight: bold;
+            font-size: 16px; cursor: pointer; margin-top: 10px;
+            text-decoration: none; display: inline-block;
+            width: 100%;
+        }
+        
+        .ad-rates-list { text-align: right; margin: 20px 0; }
+        .rate-item {
+            padding: 10px; border-bottom: 1px solid #333;
+            font-size: 14px;
+        }
+
+        /* بقیه استایل‌های موجود بدون تغییر */
+        #pwa-install-banner {
+            display: none; position: fixed; bottom: 90px; left: 15px; right: 15px;
+            background: rgba(20, 20, 20, 0.95); border: 1px solid var(--gold);
+            border-radius: 20px; padding: 12px; z-index: 2000; backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(226, 176, 74, 0.4); animation: slideUp 0.5s ease-out;
+        }
+        .banner-content { display: flex; align-items: center; gap: 12px; }
+        .banner-logo { width: 45px; height: 45px; border-radius: 10px; border: 1px solid var(--gold); }
+        .banner-text { flex: 1; font-size: 12px; color: #fff; text-align: right; }
+        .btn-install-now { background: var(--gold); color: #000; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        .header-section { text-align: center; margin-bottom: 20px; }
+        .main-logo { width: 85px; height: 85px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; box-shadow: 0 0 15px rgba(226, 176, 74, 0.4); }
+        
+        .brand-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+        .brand-name { font-size: 26px; font-weight: 900; color: var(--gold); }
+        
+        .fire-anim { display: inline-block; animation: heatPulse 1.5s infinite alternate; filter: drop-shadow(0 0 2px #ff4d00); font-size: 24px; }
+        @keyframes heatPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px #ff4d00) brightness(1); }
+            100% { transform: scale(1.15) rotate(-3deg); filter: drop-shadow(0 0 12px #ffae00) brightness(1.3); }
+        }
+
+        .sub-brand { 
+            font-size: 18px; 
+            font-weight: 900; 
+            color: var(--royal); 
+            margin-top: 8px; 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+            animation: softBlink 1s infinite alternate; 
+        }
+        @keyframes softBlink { from { opacity: 1; } to { opacity: 0.3; } }
+
+        .btn-share-modern {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #1a1a1a, #2c2c2c);
+            border: 1px solid rgba(226, 176, 74, 0.3);
+            border-radius: 18px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        .btn-share-modern:active { transform: scale(0.95); }
+        .share-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulseGold 1.5s infinite; }
+        @keyframes pulseGold { 0% { box-shadow: 0 0 0 0 rgba(226, 176, 74, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(226, 176, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(226, 176, 74, 0); } }
+
+        .challenge-link {
+            display: block; margin: 15px 0; padding: 10px; text-decoration: none; color: #fff; background: rgba(255, 215, 0, 0.1);
+            border: 1px dashed var(--gold); border-radius: 12px; font-weight: bold; font-size: 14px; animation: blinkChallenge 1.5s infinite; transition: 0.3s; text-align: center;
+        }
+        @keyframes blinkChallenge {
+            0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 5px var(--gold); }
+            50% { opacity: 0.7; transform: scale(0.98); box-shadow: 0 0 15px var(--fire); }
+        }
+
+        .media-container { width: 100%; max-width: 420px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(226, 176, 74, 0.4); margin-bottom: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #000; }
+        .video-slider { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; }
+        .video-wrapper { display: flex; transition: transform 0.6s ease-in-out; height: 100%; }
+        .video-wrapper video { width: 100%; flex-shrink: 0; object-fit: cover; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: none; color: #fff; width: 40px; height: 40px; cursor: pointer; border-radius: 50%; z-index: 10; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+        .prev-btn { left: 10px; } .next-btn { right: 10px; }
+        .mute-toggle { position: absolute; bottom: 10px; left: 10px; z-index: 10; background: var(--gold); border: none; width: 35px; height: 35px; border-radius: 50%; color: #000; cursor: pointer; }
+        .reviews-container { width: 100%; max-width: 420px; background: rgba(226, 176, 74, 0.05); border: 1px solid rgba(226, 176, 74, 0.2); border-radius: 20px; padding: 15px; margin-bottom: 20px; min-height: 95px; text-align: center; }
+        #comment-content { transition: opacity 0.6s; font-size: 14px; line-height: 1.6; }
+        .c-name { color: var(--gold); font-weight: bold; display: block; margin-bottom: 4px; }
+        .order-card { width: 100%; max-width: 420px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); padding: 25px; }
+        .form-group { margin-bottom: 15px; text-align: right; }
+        label { display: block; margin-bottom: 6px; color: #bbb; font-size: 13px; }
+        input, textarea, select { width: 100%; padding: 14px; background: rgba(0,0,0,0.5); border: 1px solid #333; border-radius: 12px; color: #fff; text-align: right; font-size: 16px; outline: none; }
+        .qty-box { display: flex; align-items: center; justify-content: space-between; background: #000; border-radius: 12px; padding: 5px; border: 1px solid #333; direction: ltr; margin-bottom: 10px; }
+        .qty-btn { width: 45px; height: 45px; border-radius: 10px; border: none; background: #1a1a1a; color: var(--gold); font-size: 24px; cursor: pointer; }
+        .btn { width: 100%; padding: 16px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 16px; display: block; text-decoration: none; text-align: center; }
+        .btn-gold { background: linear-gradient(135deg, var(--gold), #b8860b); color: #000; }
+        .btn-gps { background: transparent; color: #fff; border: 1px solid #555; font-size: 13px; }
+        .btn-wa { background: #25D366; color: #fff; display: none; }
+        .btn-tg { background: var(--tg); color: #fff; display: none; }
+        .btn-sms { background: var(--sms); color: #fff; display: none; }
+        .btn-action { display: flex; gap: 10px; }
+        .btn-edit { background: #444; color: #fff; }
+        .btn-reset { background: #8b0000; color: #fff; }
+        .invoice-card { display: none; background: #1a1a1a; border: 3px double var(--gold); border-radius: 20px; padding: 20px; margin-top: 15px; text-align: center; }
+        .invoice-row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dotted #444; padding-bottom: 4px; font-size: 14px; }
+        .stars { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; direction: ltr; }
+        .star { font-size: 32px; cursor: pointer; color: #333; transition: 0.3s; }
+        .star.active { color: var(--gold); text-shadow: 0 0 10px rgba(226, 176, 74, 0.5); }
+        .review-item { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 15px; margin-bottom: 10px; border-right: 4px solid var(--gold); text-align: right; }
+        .star-display { color: var(--gold); font-size: 12px; margin-left: 5px; letter-spacing: 2px; }
+
+        .loyalty-info { font-size: 12px; color: var(--green-wallet); margin-top: 4px; display: block; font-weight: bold; }
+
+        /* استایل قلک جدید */
+        .wallet-container { background: rgba(46, 204, 113, 0.1); border: 1px solid var(--green-wallet); border-radius: 15px; padding: 12px; margin-bottom: 15px; box-shadow: 0 0 10px rgba(46, 204, 113, 0.2); }
+        .wallet-bar-bg { background: rgba(255,255,255,0.1); height: 12px; border-radius: 6px; overflow: hidden; margin-top: 8px; border: 1px solid rgba(46, 204, 113, 0.3); }
+        .wallet-bar-fill { background: linear-gradient(90deg, #2ecc71, #27ae60); height: 100%; width: 0%; transition: 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 0 15px var(--green-wallet); }
+
+        /* استایل پنل مدیریت */
+        #admin-panel { display: none; width: 100%; max-width: 420px; background: #200; border: 2px solid #f00; border-radius: 20px; padding: 15px; margin-top: 15px; }
+        .admin-row { font-size: 11px; padding: 5px; border-bottom: 1px solid #400; display: flex; justify-content: space-between; align-items: center; }
+        .btn-cancel { background: #f00; color: #fff; border: none; padding: 3px 8px; border-radius: 5px; cursor: pointer; }
+
+        .site-footer { width: 100%; max-width: 420px; background: rgba(10, 10, 10, 0.95); border: 1px solid rgba(226, 176, 74, 0.3); border-radius: 25px; padding: 25px 15px; margin-top: 25px; text-align: center; }
+        .footer-logo-small { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--gold); margin-bottom: 10px; }
+        .footer-text { font-size: 13px; color: #bbb; line-height: 1.7; text-align: justify; }
+        .footer-info-list { list-style: none; font-size: 13px; color: #ddd; margin-top: 10px; }
+        .call-float { position: fixed; bottom: 20px; right: 20px; background: var(--gold); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 28px; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+    <!-- نوار تبلیغات متحرک -->
+    <div class="sliding-banner" id="slidingBanner">
+        <div class="banner-track" id="bannerTrack">
+            <!-- تبلیغات از دیتابیس بارگذاری می‌شوند -->
+        </div>
+    </div>
+
+    <!-- استوری‌ها -->
+    <div class="stories-container" id="storiesContainer">
+        <!-- استوری‌ها از دیتابیس بارگذاری می‌شوند -->
+        <!-- استوری ثابت آخر -->
+    </div>
+
+    <!-- مودال نمایش استوری -->
+    <div class="ad-modal" id="storyModal">
+        <div class="ad-modal-content">
+            <button class="ad-modal-close" onclick="closeStoryModal()">×</button>
+            <img id="modalImage" class="ad-image" src="" alt="تبلیغ" onerror="this.src='https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80'">
+            <div id="modalTitle" class="ad-title"></div>
+            <div id="modalText" class="ad-text"></div>
+            <div id="modalPhone" class="ad-phone"></div>
+            <a id="modalCallBtn" class="btn-call">📞 تماس</a>
+        </div>
+    </div>
+
+    <!-- مودال تعرفه تبلیغات -->
+    <div class="ad-modal" id="adModal">
+        <div class="ad-modal-content">
+            <button class="ad-modal-close" onclick="closeAdModal()">×</button>
+            <h3 style="color: var(--gold); margin-bottom: 15px;">تعرفه تبلیغات</h3>
+            <div class="ad-rates-list">
+                <div class="rate-item">📱 استوری 24 ساعته: 50,000 تومان</div>
+                <div class="rate-item">🔥 استوری 7 روزه: 300,000 تومان</div>
+                <div class="rate-item">💎 نوار تبلیغاتی 24 ساعته: 30,000 تومان</div>
+                <div class="rate-item">🌟 نوار تبلیغاتی 7 روزه: 180,000 تومان</div>
+                <div class="rate-item">✨ پکیج کامل (استوری + نوار): 400,000 تومان</div>
+            </div>
+            <p style="margin: 15px 0; font-size: 14px; color: #bbb;">
+                برای سفارش تبلیغ با شماره زیر تماس بگیرید
+            </p>
+            <a href="tel:989220730628" class="btn-call">📞 تماس برای تبلیغات</a>
+        </div>
+    </div>
+
+    <div id="pwa-install-banner">
+        <div class="banner-content">
+            <img src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/8f6dcedf3dc3dbaa82c0df548bd962c9.jpg" class="banner-logo">
+            <div class="banner-text"><b>نصب اپلیکیشن الو ذغال</b><br>برای دسترسی سریع و راحت</div>
+            <button class="btn-install-now" id="installBtn">نصب</button>
+        </div>
+    </div>
+
+    <div class="header-section">
+        <img src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/8f6dcedf3dc3dbaa82c0df548bd962c9.jpg" class="main-logo">
+        <div class="brand-container"><span class="fire-anim">🔥</span><div class="brand-name">الو ذغال</div><span class="fire-anim">🔥</span></div>
+        <div class="sub-brand">سفارش سریع ذغال</div>
+    </div>
+
+    <div class="media-container">
+        <div class="video-slider">
+            <button class="mute-toggle" onclick="toggleMute()"><span id="muteIcon">🔇</span></button>
+            <button class="nav-btn prev-btn" onclick="moveVideoSlide(-1)">❮</button>
+            <button class="nav-btn next-btn" onclick="moveVideoSlide(1)">❯</button>
+            <div class="video-wrapper" id="videoWrapper">
+                <video muted playsinline loop><source src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/a8c2f66bea9ea321326456dd5d058f26_720w.mp4" type="video/mp4"></video>
+                <video muted playsinline loop><source src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/VID_20251227_172500_130.mp4" type="video/mp4"></video>
+                <video muted playsinline loop><source src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/VID_20251227_172447_155.mp4" type="video/mp4"></video>
+                <video muted playsinline loop><source src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/VID_20251227_172436_806.mp4" type="video/mp4"></video>
+                <video muted playsinline loop><source src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/VID_20251227_172430_170.mp4" type="video/mp4"></video>
+                <video muted playsinline loop><source src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/VID_20251227_172407_619.mp4" type="video/mp4"></video>
+            </div>
+        </div>
+    </div>
+
+    <div class="reviews-container"><div id="comment-content">در حال دریافت جدیدترین نظرات...</div></div>
+
+    <div class="order-card">
+        <div id="form-area">
+            <div class="form-group"><label>👤 نام و نام خانوادگی:</label><input type="text" id="custName" oninput="checkAdminAuth()" placeholder="نام خود را وارد کنید..."></div>
+            <div class="form-group">
+                <label>📞 شماره تماس:</label>
+                <input type="tel" id="custPhone" placeholder="۰۹..." maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, ''); checkLoyalty(this.value); checkAdminAuth();" style="text-align: left; direction: ltr;">
+                
+                <div id="wallet-container" class="wallet-container" style="display:none; margin-top:10px;">
+                    <span id="loyalty-status" class="loyalty-info"></span>
+                    <div class="wallet-bar-bg"><div id="wallet-bar" class="wallet-bar-fill"></div></div>
+                </div>
+            </div>
+            
+            <button id="adminBtn" class="btn" style="display:none; background: #6a0dad; color:#fff;" onclick="toggleAdminPanel()">⚙️ ورود به پنل مدیریت</button>
+
+            <div id="admin-panel">
+                <h4 style="color:#f00; margin-bottom:10px;">مدیریت سفارشات (کنسلی)</h4>
+                <div id="admin-list" style="max-height:150px; overflow-y:auto; margin-bottom:15px;">در حال بارگذاری...</div>
+                
+                <h4 style="color:var(--gold); border-top:1px solid #444; padding-top:10px; margin-bottom:10px;">مدیریت نظرات (حذف)</h4>
+                <div id="admin-reviews-list" style="max-height:150px; overflow-y:auto;">در حال بارگذاری...</div>
+                
+                <!-- بخش جدید مدیریت تبلیغات -->
+                <h4 style="color:#00ff00; border-top:1px solid #444; padding-top:10px; margin-bottom:10px;">مدیریت تبلیغات</h4>
+                
+                <!-- مدیریت نوار تبلیغاتی -->
+                <div style="margin-bottom: 15px; background: rgba(0,255,0,0.1); padding: 10px; border-radius: 10px;">
+                    <h5 style="color:#00ff00; margin-bottom:5px;">نوار تبلیغاتی متحرک</h5>
+                    <input type="text" id="bannerText" placeholder="متن تبلیغ نوار" style="margin-bottom:5px;">
+                    <input type="text" id="bannerPhone" placeholder="شماره تماس (مثال: 09220730628)" style="margin-bottom:5px;">
+                    <button onclick="addBannerAd()" class="btn" style="background:#00aa00; color:white; padding:8px; font-size:12px;">افزودن به نوار</button>
+                </div>
+                
+                <div id="admin-banner-list" style="max-height:150px; overflow-y:auto; margin-bottom:15px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
+                    <!-- لیست تبلیغات نوار -->
+                </div>
+                
+                <!-- افزودن استوری جدید -->
+                <div style="margin-bottom: 15px; background: rgba(255,215,0,0.1); padding: 10px; border-radius: 10px;">
+                    <h5 style="color:var(--gold); margin-bottom:5px;">افزودن استوری جدید</h5>
+                    <input type="text" id="adTitle" placeholder="نام مغازه یا تبلیغ" style="margin-bottom:5px;">
+                    <input type="text" id="adText" placeholder="متن تبلیغ" style="margin-bottom:5px;">
+                    <input type="text" id="adImage" placeholder="لینک عکس (با https شروع شود)" style="margin-bottom:5px;">
+                    <input type="text" id="adPhone" placeholder="شماره تماس (مثال: 09220730628)" style="margin-bottom:5px;">
+                    <button onclick="addStory()" class="btn" style="background:var(--gold); color:black; padding:8px; font-size:12px;">افزودن استوری</button>
+                </div>
+                
+                <!-- مدیریت استوری ثابت تبلیغات -->
+                <div style="margin-bottom: 15px; background: rgba(255,100,100,0.1); padding: 10px; border-radius: 10px;">
+                    <h5 style="color:#ff6666; margin-bottom:5px;">مدیریت استوری ثابت تبلیغات</h5>
+                    <input type="text" id="fixedAdTitle" placeholder="متن استوری ثابت" style="margin-bottom:5px;">
+                    <input type="text" id="fixedAdImage" placeholder="لینک عکس (اختیاری)" style="margin-bottom:5px;">
+                    <button onclick="updateFixedAd()" class="btn" style="background:#ff6666; color:white; padding:8px; font-size:12px;">بروزرسانی استوری ثابت</button>
+                </div>
+                
+                <h5 style="color:var(--gold); margin-top:10px;">لیست استوری‌های فعال</h5>
+                <div id="admin-ads-list" style="max-height:150px; overflow-y:auto; margin-bottom:15px;">
+                    <!-- استوری‌ها از دیتابیس بارگذاری می‌شوند -->
+                </div>
+            </div>
+
+            <div class="form-group"><label>🕒 زمان تحویل:</label>
+                <select id="delivTime">
+                    <option value="فوری">فوری</option>
+                    <option value="۱ ساعت دیگه">۱ ساعت دیگه</option>
+                    <option value="۲ ساعت دیگه">۲ ساعت دیگه</option>
+                    <option value="۳ ساعت دیگه">۳ ساعت دیگه</option>
+                    <option value="۴ ساعت دیگه">۴ ساعت دیگه</option>
+                    <option value="۵ ساعت دیگه">۵ ساعت دیگه</option>
+                </select>
+            </div>
+            <div class="form-group"><label>🏠 آدرس محله/کوچه:</label><textarea id="custAddr" rows="2" placeholder="آدرس برای ارسال پیک"></textarea></div>
+            
+            <div class="form-group"><label>🔢 تعداد کیسه ذغال (۶۵,۰۰۰ ت):</label>
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="updateQty('zoghal', 1)">+</button>
+                    <span id="qty-zoghal" style="font-size: 22px; font-weight: bold;">۱</span>
+                    <button class="qty-btn" onclick="updateQty('zoghal', -1)">-</button>
+                </div>
+            </div>
+
+            <div class="form-group"><label>🥬🥦 تعداد بسته سبزی (۳۵,۰۰۰ ت):</label>
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="updateQty('sabzi', 1)">+</button>
+                    <span id="qty-sabzi" style="font-size: 22px; font-weight: bold;">۰</span>
+                    <button class="qty-btn" onclick="updateQty('sabzi', -1)">-</button>
+                </div>
+            </div>
+
+            <button class="btn btn-gps" id="gpsBtn" onclick="getLocation()">📍 ثبت لوکیشن (GPS)</button>
+            <button class="btn btn-gold" onclick="generateInvoice()">✨ مشاهده فاکتور نهایی</button>
+
+            <a href="https://aloozoghal-hash.github.io/-Mir-mir-/" class="challenge-link">
+                💥چالش رو ببر  ۳ کیسه ذغال جایزه بگیر💥
+            </a>
+            
+            <button class="btn-share-modern" onclick="shareApp()">
+                <div class="share-dot"></div>
+                📤 اشتراک و معرفی برنامه به دیگران
+            </button>
+        </div>
+
+        <div id="invoice" class="invoice-card">
+            <h3 style="color:var(--gold); margin-bottom:10px;">📑 سفارش نهایی</h3>
+            <div class="invoice-row"><span>سفارش من:</span> <b id="inv-name"></b></div>
+            <div class="invoice-row"><span>تلفن:</span> <b id="inv-phone"></b></div>
+            <div class="invoice-row" id="row-inv-zoghal"><span>ذغال:</span> <b id="inv-qty-zoghal"></b> کیسه</div>
+            <div class="invoice-row" id="row-inv-sabzi"><span>سبزی:</span> <b id="inv-qty-sabzi"></b> بسته</div>
+            <div class="invoice-row"><span>زمان:</span> <b id="inv-time"></b></div>
+            <div id="loyalty-discount-row" class="invoice-row" style="display:none; color: #00ff00;"><span>تخفیف وفاداری (خرید ۱۰):</span> <b>۳۲,۵۰۰- ت</b></div>
+            <div class="invoice-row"><span>مبلغ کل:</span> <span><b id="inv-price"></b> تومان</span></div>
+            
+            <div style="margin-top:15px; display:flex; flex-direction:column; gap:8px;">
+                <button id="tgBtn" onclick="sendToTelegram()" class="btn btn-tg" style="margin:0; display:block; background: linear-gradient(45deg, #0088cc, #005588);">⏳️ ثبت سریع و در لحظه</button>
+                <a id="waLink" href="#" class="btn btn-wa" style="margin:0; display:block;">📱 ارسال به واتس‌اپ الو ذغال</a>
+                <a id="smsLink" href="#" class="btn btn-sms" style="margin:0; display:block;">✉️ ارسال با پیامک (SMS)</a>
+                <div class="btn-action">
+                    <button class="btn btn-edit" onclick="editOrder()">اصلاح</button>
+                    <button class="btn btn-reset" onclick="resetForm()">سفارش مجدد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="width:100%; max-width:420px; background:rgba(226,176,74,0.05); padding:20px; border-radius:25px; border:1px solid var(--gold); margin-top:25px;">
+        <h4 style="text-align:center; color:var(--gold); margin-bottom:15px;"> ثبت امتیاز و نظر </h4>
+        <div class="stars" id="star-rating">
+            <span class="star active" data-v="5">★</span><span class="star active" data-v="4">★</span><span class="star active" data-v="3">★</span><span class="star active" data-v="2">★</span><span class="star active" data-v="1">★</span>
+        </div>
+        <div class="form-group"><input type="text" id="revName" placeholder="نام شما"></div>
+        <div class="form-group"><textarea id="revText" rows="2" placeholder="تجربه خرید شما..."></textarea></div>
+        <button class="btn btn-gold" id="sendRevBtn" onclick="sendReview()">ثبت نظر در لیست</button>
+        <div id="dynamic-reviews-list" style="margin-top:20px;"></div>
+    </div>
+
+    <footer class="site-footer">
+        <img src="https://raw.githubusercontent.com/aloozoghal-hash/alozoghal/main/8f6dcedf3dc3dbaa82c0df548bd962c9.jpg" class="footer-logo-small">
+        <div style="color:var(--gold); font-weight:bold; margin-bottom:1px;">درباره الو ذغال</div>
+        <p class="footer-text">الو ذغال از دل ایذه برای سفره‌های باصفای شما. همیشه با یک شماره سفارش دهید تا در خرید دهم از تخفیف ویژه برخوردار شوید.</p>
+        <ul class="footer-info-list">
+            <li>📍 آدرس: ایذه، پارک لاله</li>
+        </ul>
+    </footer>
+
+    <a href="tel:09220730628" class="call-float">📞</a>
+
+    <script>
+        // --- API اصلی سایت ---
+        const SHEET_API = "https://sheetdb.io/api/v1/4yb79n3j2hbvi";
+        const OWNER_PHONE = "09220730628";
+        const CORS_PROXY = "https://corsproxy.io/?"; // برای حل مشکل CORS عکس‌ها
+
+        // متغیرهای تبلیغات
+        let bannerAds = [];
+        let stories = [];
+        let fixedAd = {
+            title: "برای تبلیغ اینجا کلیک کنید",
+            image: "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80",
+            text: "برای تبلیغ در سایت الو ذغال با ما تماس بگیرید",
+            phone: "989220730628"
+        };
+
+        // تابع برای حل مشکل CORS عکس‌ها
+        function getImageUrl(url) {
+            if (!url || url.trim() === "") {
+                return "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80";
+            }
+            
+            // اگر عکس از Unsplash یا جای امن دیگری باشد
+            if (url.includes('unsplash.com') || url.includes('images.unsplash.com')) {
+                return url;
+            }
+            
+            // برای عکس‌های دیگر از پروکسی استفاده می‌کنیم
+            try {
+                return CORS_PROXY + encodeURIComponent(url);
+            } catch (e) {
+                return "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80";
+            }
+        }
+
+        // بارگذاری تبلیغات از همان Sheet
+        async function loadAdsFromDB() {
+            try {
+                const res = await fetch(SHEET_API);
+                const data = await res.json();
+                
+                // فیلتر تبلیغات نوار (با پیشوند AD_BANNER:)
+                bannerAds = data
+                    .filter(item => item.comment && item.comment.startsWith("AD_BANNER:"))
+                    .map(item => {
+                        const parts = item.comment.split(":");
+                        return {
+                            id: item.id,
+                            text: parts[1] || "تبلیغ",
+                            phone: parts[2] || "09220730628",
+                            date: item.date
+                        };
+                    });
+                
+                // فیلتر استوری‌ها (با پیشوند AD_STORY:)
+                stories = data
+                    .filter(item => item.comment && item.comment.startsWith("AD_STORY:"))
+                    .map(item => {
+                        const parts = item.comment.split(":");
+                        return {
+                            id: item.id,
+                            title: parts[1] || "تبلیغ",
+                            text: parts[2] || "توضیحات",
+                            image: parts[3] || "",
+                            phone: parts[4] || "09220730628",
+                            date: item.date
+                        };
+                    });
+                
+                // فیلتر استوری ثابت (با پیشوند AD_FIXED:)
+                const fixedAds = data.filter(item => item.comment && item.comment.startsWith("AD_FIXED:"));
+                if (fixedAds.length > 0) {
+                    const parts = fixedAds[0].comment.split(":");
+                    fixedAd = {
+                        id: fixedAds[0].id,
+                        title: parts[1] || "برای تبلیغ اینجا کلیک کنید",
+                        image: parts[2] || "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80",
+                        text: "برای تبلیغ در سایت الو ذغال با ما تماس بگیرید",
+                        phone: "989220730628"
+                    };
+                }
+                
+                // نمایش تبلیغات
+                loadBannerAds();
+                loadStories();
+                
+            } catch (error) {
+                console.error("خطا در بارگذاری تبلیغات:", error);
+                // در صورت خطا از داده‌های پیش‌فرض استفاده می‌کنیم
+                loadDefaultAds();
+            }
+        }
+
+        // تبلیغات پیش‌فرض در صورت عدم اتصال به دیتابیس
+        function loadDefaultAds() {
+            bannerAds = [
+                { text: "🔥 ذغال مرغوب با بهترین قیمت - تماس: 09220730628", phone: "09220730628" },
+                { text: "🌟 سبزی تازه و باکیفیت - تماس: 09220730628", phone: "09220730628" },
+                { text: "💎 تحویل سریع در کمتر از 1 ساعت - تماس: 09220730628", phone: "09220730628" }
+            ];
+            
+            stories = [
+                { title: "ذغال درجه یک", text: "ذغال مرغوب با کیفیت عالی", image: "https://images.unsplash.com/photo-1518834103328-0d0b7d4d5c5a?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80", phone: "09220730628" },
+                { title: "سبزی تازه", text: "سبزی تازه و باکیفیت", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80", phone: "09220730628" }
+            ];
+            
+            loadBannerAds();
+            loadStories();
+        }
+
+        // بارگذاری نوار تبلیغاتی متحرک
+        function loadBannerAds() {
+            const track = document.getElementById('bannerTrack');
+            if (!track) return;
+            
+            track.innerHTML = '';
+            
+            if (bannerAds.length === 0) {
+                track.innerHTML = '<div class="banner-item">تبلیغات ویژه الو ذغال - تماس: 09220730628</div>';
+                return;
+            }
+            
+            // ایجاد دو کپی برای حرکت بی‌نهایت
+            bannerAds.forEach(ad => {
+                const adDiv = document.createElement('div');
+                adDiv.className = 'banner-item';
+                adDiv.textContent = ad.text;
+                adDiv.onclick = () => callNumber(ad.phone || "09220730628");
+                track.appendChild(adDiv);
+            });
+            
+            // کپی دوم برای حرکت روان
+            bannerAds.forEach(ad => {
+                const adDiv = document.createElement('div');
+                adDiv.className = 'banner-item';
+                adDiv.textContent = ad.text;
+                adDiv.onclick = () => callNumber(ad.phone || "09220730628");
+                track.appendChild(adDiv);
+            });
+        }
+
+        // بارگذاری استوری‌ها
+        function loadStories() {
+            const container = document.getElementById('storiesContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            // نمایش استوری‌ها
+            stories.forEach((story, index) => {
+                const storyDiv = document.createElement('div');
+                storyDiv.className = 'story-item';
+                const imageUrl = getImageUrl(story.image);
+                storyDiv.innerHTML = `
+                    <img src="${imageUrl}" 
+                         alt="${story.title}" 
+                         class="story-image"
+                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=70&h=70&q=80'">
+                    <div class="story-title">${story.title}</div>
+                `;
+                storyDiv.onclick = () => showStoryModal(story);
+                container.appendChild(storyDiv);
+            });
+            
+            // اضافه کردن استوری ثابت تبلیغات
+            const adStory = document.createElement('div');
+            adStory.className = 'story-item ad-placeholder';
+            adStory.innerHTML = `<span>${fixedAd.title}</span>`;
+            adStory.onclick = showAdRates;
+            container.appendChild(adStory);
+        }
+
+        // نمایش مودال استوری
+        function showStoryModal(story) {
+            const modal = document.getElementById('storyModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalText = document.getElementById('modalText');
+            const modalPhone = document.getElementById('modalPhone');
+            const modalCallBtn = document.getElementById('modalCallBtn');
+            
+            const imageUrl = getImageUrl(story.image);
+            modalImage.src = imageUrl;
+            modalTitle.textContent = story.title || 'تبلیغ';
+            modalText.textContent = story.text || 'توضیحاتی برای این تبلیغ';
+            modalPhone.textContent = `شماره تماس: ${story.phone || '09220730628'}`;
+            modalCallBtn.href = `tel:${story.phone || '09220730628'}`;
+            
+            modal.style.display = 'flex';
+        }
+
+        // بستن مودال استوری
+        function closeStoryModal() {
+            document.getElementById('storyModal').style.display = 'none';
+        }
+
+        // نمایش مودال تعرفه تبلیغات
+        function showAdRates() {
+            document.getElementById('adModal').style.display = 'flex';
+        }
+
+        // بستن مودال تعرفه تبلیغات
+        function closeAdModal() {
+            document.getElementById('adModal').style.display = 'none';
+        }
+
+        // تماس با شماره
+        function callNumber(phone) {
+            if (confirm(`آیا می‌خواهید با شماره ${phone} تماس بگیرید؟`)) {
+                window.location.href = `tel:${phone}`;
+            }
+        }
+
+        // --- مدیریت تبلیغات در پنل ادمین ---
+        async function addBannerAd() {
+            const text = document.getElementById('bannerText').value.trim();
+            const phone = document.getElementById('bannerPhone').value.trim();
+            
+            if (!text || !phone) {
+                alert('لطفا متن و شماره تماس را وارد کنید');
+                return;
+            }
+            
+            try {
+                const comment = `AD_BANNER:${text}:${phone}`;
+                
+                await fetch(SHEET_API, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ 
+                        data: [{
+                            name: "تبلیغ نوار",
+                            comment: comment,
+                            date: new Date().toLocaleDateString('fa-IR')
+                        }] 
+                    })
+                });
+                
+                alert('تبلیغ نوار با موفقیت اضافه شد');
+                document.getElementById('bannerText').value = '';
+                document.getElementById('bannerPhone').value = '';
+                
+                // بارگذاری مجدد
+                await loadAdsFromDB();
+                loadAdminBannerList();
+                
+            } catch (error) {
+                console.error('خطا در افزودن تبلیغ نوار:', error);
+                alert('خطا در افزودن تبلیغ');
+            }
+        }
+
+        async function addStory() {
+            const title = document.getElementById('adTitle').value.trim();
+            const text = document.getElementById('adText').value.trim();
+            const image = document.getElementById('adImage').value.trim();
+            const phone = document.getElementById('adPhone').value.trim() || "09220730628";
+            
+            if (!title || !text || !image) {
+                alert('لطفا عنوان، متن و لینک عکس را وارد کنید');
+                return;
+            }
+            
+            // بررسی اینکه لینک عکس با http یا https شروع شود
+            if (!image.startsWith('http://') && !image.startsWith('https://')) {
+                alert('لطفا یک لینک معتبر برای عکس وارد کنید (با http:// یا https:// شروع شود)');
+                return;
+            }
+            
+            try {
+                const comment = `AD_STORY:${title}:${text}:${image}:${phone}`;
+                
+                await fetch(SHEET_API, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ 
+                        data: [{
+                            name: "استوری تبلیغاتی",
+                            comment: comment,
+                            date: new Date().toLocaleDateString('fa-IR')
+                        }] 
+                    })
+                });
+                
+                alert('استوری با موفقیت اضافه شد');
+                document.getElementById('adTitle').value = '';
+                document.getElementById('adText').value = '';
+                document.getElementById('adImage').value = '';
+                document.getElementById('adPhone').value = '';
+                
+                // بارگذاری مجدد
+                await loadAdsFromDB();
+                loadAdminAdsList();
+                
+            } catch (error) {
+                console.error('خطا در افزودن استوری:', error);
+                alert('خطا در افزودن استوری');
+            }
+        }
+
+        async function updateFixedAd() {
+            const title = document.getElementById('fixedAdTitle').value.trim();
+            const image = document.getElementById('fixedAdImage').value.trim();
+            
+            if (!title) {
+                alert('لطفا متن استوری ثابت را وارد کنید');
+                return;
+            }
+            
+            try {
+                // حذف استوری ثابت قبلی
+                const existingData = await fetch(SHEET_API);
+                const existing = await existingData.json();
+                const oldFixed = existing.find(item => item.comment && item.comment.startsWith("AD_FIXED:"));
+                
+                if (oldFixed) {
+                    await fetch(`${SHEET_API}/comment/${encodeURIComponent(oldFixed.comment)}`, {
+                        method: 'DELETE'
+                    });
+                }
+                
+                // اضافه کردن استوری ثابت جدید
+                const imageUrl = image || "https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=350&h=200&q=80";
+                const comment = `AD_FIXED:${title}:${imageUrl}`;
+                
+                await fetch(SHEET_API, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ 
+                        data: [{
+                            name: "استوری ثابت",
+                            comment: comment,
+                            date: new Date().toLocaleDateString('fa-IR')
+                        }] 
+                    })
+                });
+                
+                alert('استوری ثابت با موفقیت بروزرسانی شد');
+                document.getElementById('fixedAdTitle').value = '';
+                document.getElementById('fixedAdImage').value = '';
+                
+                // بارگذاری مجدد
+                await loadAdsFromDB();
+                
+            } catch (error) {
+                console.error('خطا در بروزرسانی استوری ثابت:', error);
+                alert('خطا در بروزرسانی استوری ثابت');
+            }
+        }
+
+        async function loadAdminBannerList() {
+            const listDiv = document.getElementById('admin-banner-list');
+            if (!listDiv) return;
+            
+            listDiv.innerHTML = '';
+            
+            if (bannerAds.length === 0) {
+                listDiv.innerHTML = '<div style="text-align:center; color:#888; padding:10px;">هیچ تبلیغ نوار فعالی وجود ندارد</div>';
+                return;
+            }
+            
+            bannerAds.forEach((ad, index) => {
+                const row = document.createElement('div');
+                row.className = 'admin-row';
+                row.innerHTML = `
+                    <span>${ad.text?.substring(0, 25) || 'تبلیغ'}...</span>
+                    <div>
+                        <small style="color:#0f0">${ad.phone || 'بدون شماره'}</small>
+                        <button class="btn-cancel" onclick="deleteBannerAd('${ad.id}', '${encodeURIComponent(`AD_BANNER:${ad.text}:${ad.phone}`)}')">حذف</button>
+                    </div>
+                `;
+                listDiv.appendChild(row);
+            });
+        }
+
+        async function deleteBannerAd(id, comment) {
+            if (!confirm('آیا این تبلیغ نوار حذف شود؟')) return;
+            
+            try {
+                // اگر id موجود باشد با id حذف می‌کنیم، در غیر این صورت با comment
+                if (id) {
+                    await fetch(`${SHEET_API}/id/${id}`, {
+                        method: 'DELETE'
+                    });
+                } else {
+                    await fetch(`${SHEET_API}/comment/${comment}`, {
+                        method: 'DELETE'
+                    });
+                }
+                
+                alert('تبلیغ نوار حذف شد');
+                await loadAdsFromDB();
+                loadAdminBannerList();
+                
+            } catch (error) {
+                console.error('خطا در حذف تبلیغ نوار:', error);
+                alert('خطا در حذف تبلیغ');
+            }
+        }
+
+        async function loadAdminAdsList() {
+            const listDiv = document.getElementById('admin-ads-list');
+            if (!listDiv) return;
+            
+            listDiv.innerHTML = '';
+            
+            if (stories.length === 0) {
+                listDiv.innerHTML = '<div style="text-align:center; color:#888; padding:10px;">هیچ استوری فعالی وجود ندارد</div>';
+                return;
+            }
+            
+            stories.forEach((story, index) => {
+                const row = document.createElement('div');
+                row.className = 'admin-row';
+                row.innerHTML = `
+                    <span>${story.title?.substring(0, 20) || 'استوری'}...</span>
+                    <button class="btn-cancel" onclick="deleteStory('${story.id}', '${encodeURIComponent(`AD_STORY:${story.title}:${story.text}:${story.image}:${story.phone}`)}')">حذف</button>
+                `;
+                listDiv.appendChild(row);
+            });
+        }
+
+        async function deleteStory(id, comment) {
+            if (!confirm('آیا این استوری حذف شود؟')) return;
+            
+            try {
+                // اگر id موجود باشد با id حذف می‌کنیم، در غیر این صورت با comment
+                if (id) {
+                    await fetch(`${SHEET_API}/id/${id}`, {
+                        method: 'DELETE'
+                    });
+                } else {
+                    await fetch(`${SHEET_API}/comment/${comment}`, {
+                        method: 'DELETE'
+                    });
+                }
+                
+                alert('استوری حذف شد');
+                await loadAdsFromDB();
+                loadAdminAdsList();
+                
+            } catch (error) {
+                console.error('خطا در حذف استوری:', error);
+                alert('خطا در حذف استوری');
+            }
+        }
+
+        // بارگذاری اولیه تبلیغات
+        loadAdsFromDB();
+
+        // --- بقیه کدهای قبلی بدون تغییر ---
+        // --- کد مدیریت نصب اپلیکیشن PWA ---
+        let deferredPrompt;
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // نمایش بنر فقط وقتی مرورگر آماده نصب است
+            setTimeout(() => {
+                document.getElementById('pwa-install-banner').style.display = 'block';
+            }, 3000); // ۳ ثانیه تاخیر برای مزاحمت کمتر
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                document.getElementById('pwa-install-banner').style.display = 'none';
+            }
+        });
+        // --------------------------------
+
+        const GOOGLE_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbyLQjEqmjs5Re2m7nf3lGU_IZQU0ILuFgiJWxrEQ306AgUy1zW090quuwv1QLWVOQyV/exec";
+
+        let dynamicComments = []; 
+        let cIdx = 0;
+        let userPrevTotalCarts = 0;
+
+        fetchReviews();
+
+        function checkAdminAuth() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const adminBtn = document.getElementById('adminBtn');
+            if(name === "علی نادری" && phone === "0937000000") {
+                adminBtn.style.display = 'block';
+                // بارگذاری لیست تبلیغات در پنل مدیریت
+                loadAdminBannerList();
+                loadAdminAdsList();
+            } else {
+                adminBtn.style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'none';
+            }
+        }
+
+        async function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            if(panel.style.display === 'block') { 
+                panel.style.display = 'none'; 
+                return; 
+            }
+            panel.style.display = 'block';
+            fetchAdminData();
+            loadAdminBannerList();
+            loadAdminAdsList();
+        }
+
+        async function fetchAdminData() {
+            const listDiv = document.getElementById('admin-list');
+            const reviewDiv = document.getElementById('admin-reviews-list');
+            listDiv.innerText = "در حال دریافت...";
+            reviewDiv.innerText = "در حال دریافت...";
+            try {
+                const res = await fetch(SHEET_API);
+                const data = await res.json();
+                
+                // لیست سفارشات برای کنسلی (ثبت سیستمی اما نه تبلیغات)
+                listDiv.innerHTML = "";
+                data.filter(i => i.comment && i.comment.includes("ثبت سیستمی") && !i.comment.startsWith("AD_")).slice(-15).reverse().forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'admin-row';
+                    row.innerHTML = `<span>${item.name || 'بدون نام'} (${item.comment?.split('|')[0] || ''})</span> <button class="btn-cancel" onclick="cancelOrder('${item.id}', '${encodeURIComponent(item.comment)}')">کنسل</button>`;
+                    listDiv.appendChild(row);
+                });
+
+                // لیست نظرات برای حذف (نه تبلیغات و نه سفارشات)
+                reviewDiv.innerHTML = "";
+                const reviews = data.filter(i => i.comment && !i.comment.includes("ثبت سیستمی") && !i.comment.startsWith("AD_")).slice(-20).reverse();
+                
+                if(reviews.length === 0) {
+                    reviewDiv.innerHTML = '<div style="text-align:center; color:#888; padding:10px;">هیچ نظری برای نمایش وجود ندارد</div>';
+                    return;
+                }
+                
+                reviews.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'admin-row';
+                    const commentText = item.comment?.replace(/\(\d ستاره\)\s*/, '') || '';
+                    row.innerHTML = `
+                        <div style="flex: 1; margin-right: 10px;">
+                            <div style="font-weight:bold; color:var(--gold)">${item.name || 'بدون نام'}</div>
+                            <div style="font-size:9px; color:#aaa">${commentText.substring(0, 30)}...</div>
+                        </div>
+                        <button class="btn-cancel" onclick="deleteComment('${item.id}', '${encodeURIComponent(item.comment)}')">حذف</button>
+                    `;
+                    reviewDiv.appendChild(row);
+                });
+
+            } catch(e) { 
+                listDiv.innerText = "خطا در دریافت داده‌ها"; 
+                reviewDiv.innerText = "خطا در دریافت نظرات";
+            }
+        }
+
+        async function cancelOrder(id, comment) {
+            if(!confirm("آیا این سفارش لغو شود؟ (از قلک کسر می‌شود)")) return;
+            try {
+                if (id) {
+                    await fetch(`${SHEET_API}/id/${id}`, {
+                        method: 'DELETE'
+                    });
+                } else {
+                    await fetch(`${SHEET_API}/comment/${comment}`, {
+                        method: 'DELETE'
+                    });
+                }
+                alert("سفارش لغو شد.");
+                fetchAdminData();
+            } catch(e) { alert("خطا در حذف"); }
+        }
+
+        async function deleteComment(id, comment) {
+            if(!confirm("آیا این نظر حذف شود؟")) return;
+            try {
+                // حذف نظر از دیتابیس
+                if (id) {
+                    await fetch(`${SHEET_API}/id/${id}`, {
+                        method: 'DELETE'
+                    });
+                } else {
+                    await fetch(`${SHEET_API}/comment/${comment}`, {
+                        method: 'DELETE'
+                    });
+                }
+                alert("نظر حذف شد.");
+                fetchAdminData();
+                
+                // به روزرسانی لیست نظرات در صفحه
+                dynamicComments = dynamicComments.filter(c => !c.t.includes(comment));
+                startCycling();
+            } catch(e) { 
+                alert("خطا در حذف نظر");
+                console.error("Error deleting comment:", e);
+            }
+        }
+
+        async function checkLoyalty(phone) {
+            const walletBox = document.getElementById('wallet-container');
+            const statusLabel = document.getElementById('loyalty-status');
+            const walletBar = document.getElementById('wallet-bar');
+
+            if(phone.length === 11) {
+                walletBox.style.display = 'block';
+                statusLabel.innerText = "⏳ بررسی قلک...";
+                try {
+                    const res = await fetch(SHEET_API);
+                    const data = await res.json();
+                    
+                    userPrevTotalCarts = data.reduce((total, item) => {
+                        if(item.comment && item.comment.includes(phone) && item.comment.includes("ثبت سیستمی") && !item.comment.startsWith("AD_")) {
+                            const match = item.comment.match(/📦 ذغال: (\d+)/);
+                            return total + (match ? parseInt(match[1]) : 0);
+                        }
+                        return total;
+                    }, 0);
+
+                    const currentCycle = userPrevTotalCarts % 10;
+                    const progress = currentCycle * 10;
+                    walletBar.style.width = progress + "%";
+
+                    if(userPrevTotalCarts > 0) {
+                        if(currentCycle === 0 && userPrevTotalCarts >= 10) {
+                            statusLabel.innerHTML = `✨ تبریک! خرید دهم شماست. **💰نصف قیمت💰** حساب می‌شود!`;
+                        } else {
+                            // نمایش ذخیره با کیسه پول و تومان
+                            const savedAmount = (userPrevTotalCarts * 3250).toLocaleString();
+                            statusLabel.innerHTML = `💰 ذخیره قلک  شما: ${savedAmount} تومان | ${10 - currentCycle} کیسه تا هدیه .`;
+                        }
+                    } else {
+                        statusLabel.innerText = "🌟 این اولین خرید شماست؟ خوش آمدید!";
+                    }
+                } catch(e) { statusLabel.innerText = ""; }
+            } else {
+                walletBox.style.display = 'none';
+            }
+        }
+
+        async function fetchReviews() {
+            try {
+                const res = await fetch(SHEET_API);
+                const data = await res.json();
+                dynamicComments = data
+                    .filter(item => item.comment && !item.comment.includes("ثبت سیستمی") && !item.comment.startsWith("AD_"))
+                    .map(item => {
+                        const starsCount = parseInt(item.comment.match(/\((\d) ستاره\)/)?.[1]) || 5;
+                        const cleanText = item.comment.replace(/\(\d ستاره\)\s*/, '');
+                        return { n: item.name || 'بدون نام', t: cleanText, s: "★".repeat(starsCount) };
+                    }).reverse();
+                
+                const list = document.getElementById('dynamic-reviews-list');
+                if(list) {
+                    list.innerHTML = '<h5 style="margin-bottom:10px; color:var(--gold);">💬 نظرات مشتریان:</h5>';
+                    dynamicComments.slice(0, 10).forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'review-item';
+                        div.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+                                <b style="color:var(--gold)">${item.n} <span class="star-display">${item.s}</span></b>
+                            </div>
+                            <p style="font-size:12px; margin-top:5px;">${item.t}</p>`;
+                        list.appendChild(div);
+                    });
+                }
+                if(dynamicComments.length > 0 && !window.cycleStarted) {
+                    startCycling();
+                    window.cycleStarted = true;
+                }
+            } catch (e) {}
+        }
+
+        function startCycling() {
+            const d = document.getElementById('comment-content');
+            const showNext = () => {
+                d.style.opacity = 0;
+                setTimeout(() => {
+                    if(dynamicComments.length){
+                        const c = dynamicComments[cIdx % dynamicComments.length];
+                        d.innerHTML = `<span class="c-name">${c.n}:</span>${c.t}<br><span style="color:var(--gold); letter-spacing:3px;">${c.s}</span>`;
+                        d.style.opacity = 1;
+                        cIdx++;
+                    }
+                }, 600);
+            };
+            showNext(); 
+            setInterval(showNext, 5000);
+        }
+
+        const videoWrapper = document.getElementById('videoWrapper');
+        const vids = document.querySelectorAll('#videoWrapper video');
+        let currentVidIdx = 0; let isMuted = true;
+        
+        function moveVideoSlide(direction) {
+            vids[currentVidIdx].pause();
+            currentVidIdx = (currentVidIdx + direction + vids.length) % vids.length;
+            videoWrapper.style.transform = `translateX(${currentVidIdx * 100}%)`;
+            playCurrentVideo();
+        }
+        function playCurrentVideo() { vids[currentVidIdx].muted = isMuted; vids[currentVidIdx].play().catch(e => {}); }
+        function toggleMute() { isMuted = !isMuted; vids[currentVidIdx].muted = isMuted; document.getElementById('muteIcon').innerText = isMuted ? "🔇" : "🔊"; }
+
+        let zCount = 1; let sCount = 0; let locL = "";
+        function updateQty(type, v) {
+            if(type === 'zoghal') { if(zCount + v >= 1) { zCount += v; document.getElementById('qty-zoghal').innerText = zCount; } }
+            else { if(sCount + v >= 0) { sCount += v; document.getElementById('qty-sabzi').innerText = sCount; } }
+        }
+        
+        // تابع بهبود یافته برای دریافت لوکیشن
+        function getLocation() {
+            if (!navigator.geolocation) {
+                alert("مرورگر شما از سرویس موقعیت‌یابی پشتیبانی نمی‌کند.");
+                return;
+            }
+            
+            document.getElementById('gpsBtn').innerText = "در حال دریافت موقعیت...";
+            document.getElementById('gpsBtn').disabled = true;
+            
+            // گزینه‌های موقعیت‌یابی
+            const options = {
+                enableHighAccuracy: true, // دقت بالا
+                timeout: 10000, // حداکثر 10 ثانیه صبر
+                maximumAge: 0 // عدم استفاده از موقعیت‌های کش شده
+            };
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    // موفقیت در دریافت موقعیت
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // ایجاد لینک Google Maps
+                    locL = `https://www.google.com/maps?q=${lat},${lng}`;
+                    
+                    // نمایش پیام موفقیت
+                    document.getElementById('gpsBtn').innerText = "✅ موقعیت ثبت شد";
+                    document.getElementById('gpsBtn').style.background = "linear-gradient(135deg, #2ecc71, #27ae60)";
+                    document.getElementById('gpsBtn').style.color = "#fff";
+                    
+                    // ذخیره موقعیت در localStorage برای استفاده بعدی
+                    localStorage.setItem('userLocation', JSON.stringify({
+                        lat: lat,
+                        lng: lng,
+                        timestamp: new Date().getTime()
+                    }));
+                    
+                    console.log("موقعیت دریافت شد:", lat, lng);
+                },
+                function(error) {
+                    // خطا در دریافت موقعیت
+                    document.getElementById('gpsBtn').innerText = "📍 دریافت موقعیت";
+                    document.getElementById('gpsBtn').disabled = false;
+                    
+                    let errorMessage = "خطا در دریافت موقعیت: ";
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage += "دسترسی به موقعیت رد شد. لطفاً در تنظیمات مرورگر اجازه دسترسی بدهید.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage += "اطلاعات موقعیت در دسترس نیست.";
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage += "درخواست موقعیت زمان‌بر شد.";
+                            break;
+                        default:
+                            errorMessage += "خطای ناشناخته.";
+                    }
+                    
+                    alert(errorMessage);
+                    console.error("خطای موقعیت‌یابی:", error);
+                },
+                options
+            );
+        }
+        
+        // بارگذاری موقعیت از localStorage در صورت وجود
+        function loadSavedLocation() {
+            const savedLocation = localStorage.getItem('userLocation');
+            if (savedLocation) {
+                try {
+                    const location = JSON.parse(savedLocation);
+                    const now = new Date().getTime();
+                    const oneHour = 60 * 60 * 1000; // یک ساعت به میلی‌ثانیه
+                    
+                    // اگر موقعیت کمتر از یک ساعت قبل ذخیره شده باشد
+                    if (now - location.timestamp < oneHour) {
+                        locL = `https://www.google.com/maps?q=${location.lat},${location.lng}`;
+                        document.getElementById('gpsBtn').innerText = "✅ موقعیت ذخیره شده";
+                        document.getElementById('gpsBtn').style.background = "linear-gradient(135deg, #2ecc71, #27ae60)";
+                        document.getElementById('gpsBtn').style.color = "#fff";
+                    }
+                } catch (e) {
+                    console.error("خطا در بارگذاری موقعیت ذخیره شده:", e);
+                }
+            }
+        }
+        
+        // بارگذاری موقعیت ذخیره شده هنگام لود صفحه
+        loadSavedLocation();
+        
+        function editOrder() { document.getElementById('form-area').style.display='block'; document.getElementById('invoice').style.display='none'; }
+        function resetForm() { location.reload(); }
+
+        function generateInvoice() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const addr = document.getElementById('custAddr').value.trim();
+            const time = document.getElementById('delivTime').value;
+
+            if(!name || phone.length < 11 || !addr) { alert("لطفاً تمام موارد را تکمیل کنید."); return; }
+
+            let total = (zCount * 65000) + (sCount * 35000);
+            
+            const currentCycle = userPrevTotalCarts % 10;
+            if(userPrevTotalCarts > 0 && currentCycle === 0) {
+                total -= 32500;
+                document.getElementById('loyalty-discount-row').style.display = 'flex';
+            } else {
+                document.getElementById('loyalty-discount-row').style.display = 'none';
+            }
+
+            document.getElementById('inv-name').innerText = name;
+            document.getElementById('inv-phone').innerText = phone;
+            document.getElementById('inv-qty-zoghal').innerText = zCount;
+            document.getElementById('inv-qty-sabzi').innerText = sCount;
+            document.getElementById('inv-time').innerText = time;
+            document.getElementById('inv-price').innerText = total.toLocaleString();
+            document.getElementById('row-inv-sabzi').style.display = sCount > 0 ? 'flex' : 'none';
+            document.getElementById('form-area').style.display='none';
+            document.getElementById('invoice').style.display='block';
+
+            const msg = `🔥 سفارش الو ذغال 🔥\n👤 مشتری: ${name}\n📞 تلفن: ${phone}\n📦 ذغال: ${zCount}\n🥗 سبزی: ${sCount}\n📊 کل خریدها: ${userPrevTotalCarts + zCount}\n🎁 وضعیت هدیه: ${total < (zCount*65000) ? '✅ اعمال شد' : '❌ ندارد'}\n🕒 تحویل: ${time}\n🏠 آدرس: ${addr}\n💰 مبلغ: ${total.toLocaleString()} ت\n📍 لوکیشن: ${locL || "ثبت نشده"}`;
+            window.finalMsg = msg;
+            
+            document.getElementById('waLink').href = `https://wa.me/98${OWNER_PHONE.substring(1)}?text=${encodeURIComponent(msg)}`;
+            document.getElementById('smsLink').href = `sms:${OWNER_PHONE}?body=${encodeURIComponent(msg)}`;
+        }
+
+        async function sendToTelegram() {
+            const btn = document.getElementById('tgBtn'); 
+            btn.disabled = true; 
+            btn.innerText = "⏳ در حال ثبت...";
+
+            const phone = document.getElementById('custPhone').value.trim();
+            const name = document.getElementById('custName').value.trim();
+
+            try {
+                await fetch(SHEET_API, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ data: [{
+                        name: name, 
+                        comment: `📦 ذغال: ${zCount} | شماره: ${phone} | ثبت سیستمی`,
+                        date: new Date().toLocaleDateString('fa-IR')
+                    }] })
+                });
+
+                await fetch(GOOGLE_BRIDGE_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify({ message: window.finalMsg })
+                });
+
+                alert("✅ سفارش ثبت و سوابق خرید شما ذخیره شد.");
+                location.reload();
+            } catch (e) {
+                alert("خطا در ثبت. لطفاً از واتس‌اپ استفاده کنید.");
+                btn.disabled = false;
+            }
+        }
+
+        let selectedRating = 5;
+        document.querySelectorAll('.star').forEach(s => {
+            s.onclick = function() {
+                selectedRating = this.getAttribute('data-v');
+                document.querySelectorAll('.star').forEach(x => {
+                    x.classList.remove('active');
+                    if(x.getAttribute('data-v') <= selectedRating) x.classList.add('active');
+                });
+            }
+        });
+
+        async function sendReview() {
+            const n = document.getElementById('revName').value.trim();
+            const t = document.getElementById('revText').value.trim();
+            if(!n || !t) return alert("نام و نظر را وارد کنید");
+            const btn = document.getElementById('sendRevBtn');
+            btn.innerText = "در حال ثبت..."; btn.disabled = true;
+            try {
+                await fetch(SHEET_API, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ data: [{name: n, comment: `(${selectedRating} ستاره) ${t}`, date: new Date().toLocaleDateString('fa-IR')}] })
+                });
+                alert("نظر شما ثبت شد!");
+                location.reload(); 
+            } catch (e) { alert("خطا!"); }
+            finally { btn.disabled = false; }
+        }
+
+        function shareApp() {
+            if(navigator.share) navigator.share({ title: 'الو ذغال ایذه', url: window.location.href });
+            else alert("لینک کپی شد: " + window.location.href);
+        }
+
+        window.onload = () => { 
+            playCurrentVideo(); 
+            // بارگذاری تبلیغات
+            loadAdsFromDB();
+            // بارگذاری موقعیت ذخیره شده
+            loadSavedLocation();
+        };
+    </script>
+</body>
+  </html>
